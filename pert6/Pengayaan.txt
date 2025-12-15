@@ -1,0 +1,49 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa itu abstract class dan Kenapa kita membutuhkan Abstarct class?
+2. Apa perbedaan utama antara abstract class dan class biasa dalam pemrograman berorientasi objek? 
+3. Mengapa subclass wajib mengimplementasikan semua abstract method dari parent class?
+4. Mengapa abstract method tidak boleh memiliki isi implementasi di dalam abstract class?
+5. Bagaimana abstract class dapat mendukung konsep polimorfisme, dan mengapa objek yang direferensikan melalui tipe abstract class tetap dapat menjalankan perilaku berbeda pada masing-masing subclass?
+
+jawaban
+
+1. Apa itu abstract class & kenapa dibutuhkan?
+
+Abstract class = class yang tidak bisa dibuat objeknya.
+Dipakai sebagai kerangka dasar untuk class turunan.
+
+Digunakan supaya:
+Semua subclass punya aturan yang sama
+Kode lebih rapi dan terstruktur
+
+2. Perbedaan abstract class vs class biasa
+Abstract Class	Class Biasa
+Tidak bisa dibuat objek	Bisa dibuat objek
+Bisa punya abstract method	Tidak bisa
+Sebagai kerangka	Sebagai objek nyata
+Singkatnya:
+Abstract = konsep, class biasa = benda nyata.
+
+3. Kenapa subclass wajib isi abstract method?
+
+Karena abstract method tidak punya isi.
+Jadi subclass harus mengisinya, supaya program tidak error dan perilaku tetap konsisten.
+
+4. Kenapa abstract method tidak boleh punya isi?
+
+Karena fungsinya hanya sebagai aturan/kontrak, bukan implementasi.
+Subclass bebas menentukan cara kerjanya.
+
+5. Bagaimana abstract class mendukung polimorfisme?
+
+Satu tipe referensi bisa menunjuk banyak jenis objek:
+KendaraanGalaksi k;
+k = new KapalEksplorasi();
+k = new PesawatTempur();
+
+Saat memanggil:
+k.jelajah(10);
+
+Java otomatis menjalankan method sesuai jenis objek aslinya.

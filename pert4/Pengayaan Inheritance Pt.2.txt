@@ -1,0 +1,56 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+Jawaban
+
+1. Kenapa constructor Member harus pakai super(...)?
+
+Karena Member mewarisi Customer, jadi constructor parent harus dipanggil dulu agar data dasarnya terisi.
+Kalau tidak dipanggil, dan Customer tidak punya constructor kosong → akan error.
+
+2. Tujuan super.tampilkanInfo() saat overriding
+
+Agar method di subclass tetap:
+Menjalankan logika milik parent
+Lalu menambah fitur baru di subclass
+→ Tanpa menulis ulang kode.
+
+3. Kapan super.method() sangat penting?
+
+Contoh:
+@Override
+void tampilkanInfo() {
+    super.tampilkanInfo(); 
+    System.out.println("Data tambahan");
+}
+
+Contoh lain: GUI
+@Override
+public void paint(Graphics g) {
+    super.paint(g);
+}
+
+➡ Dipakai saat logika parent harus tetap dijalankan.
+
+4. Cara super membedakan atribut yang sama
+
+Jika atribut parent dan child namanya sama:
+System.out.println(level);        // milik child
+System.out.println(super.level);  // milik parent
+
+5. Kenapa inheritance lebih efisien?
+
+Karena:
+Tidak perlu copy–paste kode
+Lebih mudah dirawat
+Menghindari duplikasi
+Lebih rapi sesuai konsep OOP
